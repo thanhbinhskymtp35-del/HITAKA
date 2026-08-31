@@ -1,0 +1,422 @@
+/* =========================================================
+   HOMEPAGE: CATEGORIES SHOWCASE, ABOUT SPLIT & FEATURED NEWS
+   ========================================================= */
+
+/* ── 1. Section: Product Categories Showcase ── */
+.home-categories {
+  padding: 60px 6vw;
+  background: #ffffff;
+  border-top: 1px solid #e0e8de;
+  border-bottom: 1px solid #e0e8de;
+}
+
+.home-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+  gap: 20px;
+}
+
+.home-section-head .eyebrow {
+  margin: 0 0 6px;
+  color: #245c45;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-section-head h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  color: #172b22;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.home-section-head h2 em {
+  font-family: 'Playfair Display', serif;
+  color: #245c45;
+  font-style: italic;
+}
+
+.home-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.category-card {
+  background: #fbfdfa;
+  border: 1px solid #dbe6d9;
+  border-radius: 12px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: #245c45;
+  box-shadow: 0 12px 28px rgba(36, 92, 69, 0.12);
+  background: #ffffff;
+}
+
+.category-icon-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background: #edf5eb;
+  color: #245c45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: all 0.25s ease;
+}
+
+.category-card:hover .category-icon-wrap {
+  background: #245c45;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.category-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a2e24;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+
+.category-card p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #5c7064;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+.category-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #245c45;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.2s ease;
+  margin-top: auto;
+}
+
+.category-card:hover .category-link {
+  gap: 8px;
+  color: #174230;
+}
+
+/* ── 2. Section: About Split with Visual Photo ── */
+.home-about-split {
+  padding: 70px 6vw;
+  background: #f4f1e8;
+}
+
+.home-about-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.home-about-visual {
+  position: relative;
+  border-radius: 16px;
+  overflow: visible;
+}
+
+.home-about-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(36, 92, 69, 0.15);
+  border: 4px solid #ffffff;
+  display: block;
+}
+
+.home-about-badge-card {
+  position: absolute;
+  bottom: -20px;
+  right: -15px;
+  background: #d5e75c;
+  color: #1a4231;
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 2px solid #ffffff;
+}
+
+.home-about-badge-card b {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.home-about-badge-card span {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #245c45;
+}
+
+.home-about-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-about-copy .eyebrow {
+  color: #245c45;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-about-copy h2 {
+  font-size: clamp(24px, 3.2vw, 36px);
+  color: #162920;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+
+.home-about-copy h2 em {
+  font-family: 'Playfair Display', serif;
+  color: #245c45;
+  font-style: italic;
+}
+
+.home-about-lead {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3b5043;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.home-about-copy p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #55695d;
+  margin: 0 0 18px;
+}
+
+.home-about-features {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 24px;
+}
+
+.about-feat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #233b2e;
+}
+
+.about-feat-item .feat-icon {
+  color: #245c45;
+  flex-shrink: 0;
+}
+
+.home-about-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ── 3. Section: Featured News (Gọn gàng & Cân đối) ── */
+.home-news {
+  padding: 60px 6vw 70px;
+  background: #ffffff;
+  border-top: 1px solid #e0e8de;
+}
+
+.home-news-grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* 2 articles: 2 columns */
+.home-news-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* 3 articles: 3 columns */
+.home-news-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 4 or 5 articles: auto-fill minmax 280px */
+.home-news-grid.cols-multi {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.home-news-card {
+  background: #fbfdfa;
+  border: 1px solid #dce5db;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  height: 100%;
+}
+
+.home-news-card:hover {
+  transform: translateY(-3px);
+  border-color: #245c45;
+  box-shadow: 0 10px 24px rgba(36, 92, 69, 0.12);
+  background: #ffffff;
+}
+
+.home-news-thumb {
+  height: 180px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #eef3ec;
+}
+
+.home-news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.home-news-card:hover .home-news-thumb img {
+  transform: scale(1.05);
+}
+
+.home-news-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #245c45;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.home-news-body {
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.home-news-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6d8075;
+  margin-bottom: 8px;
+}
+
+.home-news-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #172a21;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-news-summary {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #5c7064;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+.home-news-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #245c45;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.2s ease;
+  margin-top: auto;
+  border-top: 1px dashed #e3ede1;
+  padding-top: 10px;
+}
+
+.home-news-card:hover .home-news-link {
+  gap: 8px;
+  color: #143d2c;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .home-about-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .home-about-img {
+    height: 300px;
+  }
+  .home-news-grid.cols-2,
+  .home-news-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-categories,
+  .home-about-split,
+  .home-news {
+    padding: 40px 5vw;
+  }
+  .home-about-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

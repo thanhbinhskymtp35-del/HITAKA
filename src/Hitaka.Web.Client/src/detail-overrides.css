@@ -1,0 +1,1 @@
+.article-detail-image{display:block;width:min(100%,900px);max-height:520px;object-fit:cover;object-position:center;margin:28px 0 30px}@media(max-width:760px){.article-detail-image{max-height:320px;margin:22px 0}}

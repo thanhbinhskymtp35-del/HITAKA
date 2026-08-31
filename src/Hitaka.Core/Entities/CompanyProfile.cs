@@ -1,0 +1,2 @@
+namespace Hitaka.Core.Entities;
+public class CompanyProfile { public int Id { get; set; } public string CompanyName { get; set; } = "Công ty Cổ phần HITAKA"; public string TaxCode { get; set; } = "0315114995"; public string Address { get; set; } = "Lô MA5-3, KCN Đức Hòa 1, Ấp 5, Xã Mỹ Hạnh, Tỉnh Tây Ninh"; public string Phone { get; set; } = "0272.3817.556"; public string? Email { get; set; } public string? History { get; set; } public string? Vision { get; set; } public string? Mission { get; set; } }

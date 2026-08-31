@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hitaka-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hitaka}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HitakaPostgresPass2026!}
+    ports:
+      - "5432:5432"
+    volumes:
+      - hitaka_pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-hitaka}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hitaka_dev_network
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Hitaka.Api/Dockerfile
+    container_name: hitaka-api-dev
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      POSTGRES_DB: ${POSTGRES_DB:-hitaka}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HitakaPostgresPass2026!}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-hitaka};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-HitakaPostgresPass2026!}"
+    ports:
+      - "5000:5000"
+    volumes:
+      - hitaka_uploads_dev:/app/wwwroot/uploads
+    networks:
+      - hitaka_dev_network
+
+volumes:
+  hitaka_pgdata_dev:
+  hitaka_uploads_dev:
+
+networks:
+  hitaka_dev_network:
+    driver: bridge

@@ -1,0 +1,134 @@
+services:
+  # =========================================================
+  # 1. Cơ Sở Dữ Liệu PostgreSQL 16
+  # =========================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: hitaka-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-hitaka}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HitakaPostgresPass2026!}
+    volumes:
+      - hitaka_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-hitaka}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - hitaka_network
+
+  # =========================================================
+  # 2. Backend .NET 8 Web API & SignalR Realtime Hub
+  # =========================================================
+  api:
+    build:
+      context: .
+      dockerfile: src/Hitaka.Api/Dockerfile
+    container_name: hitaka-api
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      POSTGRES_DB: ${POSTGRES_DB:-hitaka}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-HitakaPostgresPass2026!}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=${POSTGRES_DB:-hitaka};Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD:-HitakaPostgresPass2026!}"
+    volumes:
+      - hitaka_uploads:/app/wwwroot/uploads
+    networks:
+      - hitaka_network
+
+  # =========================================================
+  # 3. Frontend Web Khách Hàng (Hitaka.Web.Client)
+  # =========================================================
+  client:
+    build:
+      context: .
+      dockerfile: src/Hitaka.Web.Client/Dockerfile
+      args:
+        VITE_API_URL: /api
+        VITE_HUB_URL: /hubs/hitaka
+    container_name: hitaka-client
+    restart: always
+    networks:
+      - hitaka_network
+
+  # =========================================================
+  # 4. Frontend Web Quản Trị (Hitaka.Web.Admin)
+  # =========================================================
+  admin:
+    build:
+      context: .
+      dockerfile: src/Hitaka.Web.Admin/Dockerfile
+      args:
+        VITE_API_URL: /api
+        VITE_HUB_URL: /hubs/hitaka
+    container_name: hitaka-admin
+    restart: always
+    networks:
+      - hitaka_network
+
+  # =========================================================
+  # 5. Cổng Gateway Nginx Reverse Proxy & WebSockets / SSL
+  # =========================================================
+  nginx:
+    image: nginx:alpine
+    container_name: hitaka-gateway
+    restart: always
+    depends_on:
+      - api
+      - client
+      - admin
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${ADMIN_PORT:-8080}:8080"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - hitaka_uploads:/usr/share/nginx/html/uploads:ro
+      - hitaka_certbot_etc:/etc/letsencrypt
+      - hitaka_certbot_var:/var/www/certbot
+    networks:
+      - hitaka_network
+
+  # =========================================================
+  # 6. Cloudflare Tunnel (Chay ten mien truc tiep tu may ca nhan)
+  # =========================================================
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: hitaka-tunnel
+    restart: unless-stopped
+    command: tunnel run --token ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    networks:
+      - hitaka_network
+    profiles:
+      - tunnel
+
+# =========================================================
+# Volumes Lưu Trữ Dữ Liệu Bền Vững (Persistent Storage)
+# =========================================================
+volumes:
+  hitaka_pgdata:
+    name: hitaka_pgdata
+  hitaka_uploads:
+    name: hitaka_uploads
+  hitaka_certbot_etc:
+    name: hitaka_certbot_etc
+  hitaka_certbot_var:
+    name: hitaka_certbot_var
+
+# =========================================================
+# Mạng Nội Bộ Kết Nối Giữa Các Container
+# =========================================================
+networks:
+  hitaka_network:
+    name: hitaka_network
+    driver: bridge

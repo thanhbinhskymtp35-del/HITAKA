@@ -1,0 +1,44 @@
+# .gitignore for Hitaka Solution (.NET + Vite React + Docker)
+
+# Environment variables & secrets
+.env
+*.local
+
+# Visual Studio & IDE files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs (.NET)
+[Bb]in/
+[Oo]bj/
+*.dll
+*.pdb
+*.exe
+
+# Node / Frontend build outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary uploads / Certs (tránh đẩy chứng chỉ SSL riêng tư)
+uploads/
+certbot/

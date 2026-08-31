@@ -1,0 +1,495 @@
+.nav-dropdown {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.dropdown-menu {
+  top: calc(100% - 1px) !important;
+}
+.brand .mark {
+  display: block;
+  width: 180px;
+  height: 112px;
+  border-radius: 0;
+  background: transparent url('/logo-hitaka.png') center left/contain no-repeat;
+  font-size: 0;
+}
+.brand .mark svg {
+  display: none;
+}
+.logo-image {
+  display: none;
+}
+.brand > span:not(.mark) {
+  display: none;
+}
+.brand {
+  gap: 0;
+  display: flex;
+  align-items: center;
+}
+.dropdown-menu a {
+  display: flex !important;
+}
+.news-item {
+  cursor: pointer;
+}
+
+/* =========================================================
+   PRODUCT CARD & FULL UN-CROPPED IMAGE GUARANTEE
+   ========================================================= */
+.product {
+  cursor: pointer;
+  background: #ffffff !important;
+  border: 1px solid #d8e3d6 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+.product:hover {
+  transform: translateY(-3px) !important;
+  border-color: #245c45 !important;
+  box-shadow: 0 10px 24px rgba(36, 92, 69, 0.12) !important;
+}
+
+.product-thumb {
+  height: 180px !important;
+  min-height: 180px !important;
+  max-height: 180px !important;
+  width: 100% !important;
+  background: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px 14px !important;
+  border-bottom: 1px solid #eef3ec !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.product img,
+.product-thumb img,
+.product-card-wrap img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 160px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.08)) !important;
+  margin: 0 auto !important;
+  display: block !important;
+  transition: transform 0.25s ease !important;
+}
+
+.product:hover img,
+.product:hover .product-thumb img {
+  transform: scale(1.05) !important;
+}
+
+/* =========================================================
+   REALTIME LIVE SYNC INDICATOR
+   ========================================================= */
+.topbar-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(213, 231, 92, 0.18);
+  color: #d5e75c;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(213, 231, 92, 0.35);
+  margin-left: 14px;
+  letter-spacing: 0.5px;
+}
+
+.topbar-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d5e75c;
+  box-shadow: 0 0 0 0 rgba(213, 231, 92, 0.8);
+  animation: pulse-topbar 1.8s infinite;
+}
+
+@keyframes pulse-topbar {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(213, 231, 92, 0.8);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(213, 231, 92, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(213, 231, 92, 0);
+  }
+}
+
+header {
+  height: auto !important;
+  min-height: 110px !important;
+  padding: 10px 6vw !important;
+  gap: 24px !important;
+}
+
+/* 4-column Product Grid in Catalog page */
+.catalog-results .product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.catalog-results .product-thumb {
+  height: 155px !important;
+  min-height: 155px !important;
+  max-height: 155px !important;
+  padding: 8px 10px !important;
+}
+
+.catalog-results .product-thumb img {
+  max-height: 135px !important;
+}
+
+.catalog-results .product-body {
+  padding: 12px 14px !important;
+}
+
+.catalog-results .product-title {
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+  margin: 0 0 5px !important;
+}
+
+.catalog-results .product-desc {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin: 0 0 8px !important;
+  min-height: 34px !important;
+}
+
+@media (max-width: 1200px) {
+  .catalog-results .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 880px) {
+  .catalog-results .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 540px) {
+  .catalog-results .product-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+header nav {
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 22px !important;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 0 !important;
+}
+
+.header-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header-search-trigger {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #d4dfd2;
+  background: #ffffff;
+  color: #245c45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  padding: 0;
+}
+
+.header-search-trigger:hover,
+.header-search-trigger.active {
+  background: #245c45;
+  color: #ffffff;
+  border-color: #245c45;
+  box-shadow: 0 4px 12px rgba(36, 92, 69, 0.18);
+}
+
+/* Expandable Input Bar */
+.header-search-box {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid #245c45;
+  border-radius: 30px;
+  padding: 3px 6px 3px 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.14);
+  width: 330px;
+  z-index: 1000;
+  animation: search-expand 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes search-expand {
+  from {
+    opacity: 0;
+    width: 42px;
+    transform: translateY(-50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    width: 330px;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.header-search-box input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: #172b22;
+  width: 100%;
+  padding: 6px 8px;
+}
+
+.header-search-box input::placeholder {
+  color: #8fa095;
+  font-size: 13px;
+}
+
+.header-search-box .search-submit-btn {
+  border: 0;
+  background: transparent;
+  color: #245c45;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.header-search-box .search-close-btn {
+  border: 0;
+  background: #eef4ec;
+  color: #556c5e;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 4px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.header-search-box .search-close-btn:hover {
+  background: #245c45;
+  color: #ffffff;
+}
+
+/* Floating Suggestions Dropdown */
+.header-suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 380px;
+  max-width: 90vw;
+  background: #ffffff;
+  border: 1px solid #d4dfd2;
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  z-index: 1001;
+  animation: dropdown-fade-in 0.2s ease;
+}
+
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suggestions-header {
+  padding: 10px 16px;
+  background: #f6f9f5;
+  border-bottom: 1px solid #eaf0e8;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6a7d71;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.suggestions-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f5ee;
+  transition: background 0.18s ease;
+}
+
+.suggestion-item:last-child {
+  border-bottom: 0;
+}
+
+.suggestion-item:hover {
+  background: #f2f7f0;
+}
+
+.suggestion-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: #fbfdfa;
+  border: 1px solid #e5ede3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.suggestion-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.suggestion-info {
+  min-width: 0;
+}
+
+.suggestion-cat {
+  font-size: 10px;
+  font-weight: 700;
+  color: #245c45;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.suggestion-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #172a21;
+  margin: 1px 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.suggestion-desc {
+  font-size: 11.5px;
+  color: #6a7d72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.suggestions-empty {
+  padding: 22px 16px;
+  text-align: center;
+  color: #728479;
+  font-size: 13px;
+}
+
+.suggestions-footer {
+  padding: 10px 16px;
+  background: #edf5ea;
+  border-top: 1px solid #e0ebe0;
+  text-align: center;
+}
+
+.suggestions-footer-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #245c45;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.2s ease;
+}
+
+.suggestions-footer-link:hover {
+  gap: 8px;
+  color: #174230;
+}
+
+@media (max-width: 760px) {
+  header {
+    min-height: 80px !important;
+    padding: 8px 5vw !important;
+  }
+  .brand .mark {
+    width: 130px !important;
+    height: 75px !important;
+  }
+  .dropdown-menu {
+    top: auto !important;
+  }
+  .topbar-live {
+    margin-left: 6px;
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+  .header-search-box {
+    width: 250px;
+  }
+  .header-suggestions-dropdown {
+    width: 290px;
+    right: -40px;
+  }
+}
